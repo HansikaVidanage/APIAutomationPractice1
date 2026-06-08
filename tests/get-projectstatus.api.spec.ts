@@ -4,24 +4,6 @@ import path from 'path';
 
 
 
-test('Simple GET request', async ({ request }) => {
-
-  const response= await request.get("https://conduit-api.bondaracademy.com/api/tags");
-  const responseObject=await response.json();
-  
-  console.log(responseObject);
-
-  //assertions
-  expect(response.status()).toBe(200);
-
-
-  expect(responseObject.tags).toHaveLength(10)
-
-  expect(responseObject.tags[0]).toEqual("Test")
-
-});
-
-
 test('Retrieve project statuses', async ({ request }) => {
   const token = process.env.BEARER_TOKEN;
   const baseUrl = process.env.BASE_URL;
