@@ -24,8 +24,9 @@ test('Simple GET request', async ({ request }) => {
 
 test('Retrieve project statuses', async ({ request }) => {
   const token = process.env.BEARER_TOKEN;
+  const baseUrl = process.env.BASE_URL;
   const response = await request.get(
-    'https://qsqvp5finu.ap-northeast-1.awsapprunner.com/api/registration-statuses',
+    `${baseUrl}/registration-statuses`,
     {
       headers: {
         Authorization: `Bearer ${token}`,
